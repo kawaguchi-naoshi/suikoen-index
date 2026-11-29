@@ -1,0 +1,959 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>寸又峡温泉 翠紅苑 ｜ 温泉ページ 構成案</title>
+<style>
+  :root{
+    --ink:#1C2B2B;
+    --emerald:#2E7D6B;
+    --emerald-deep:#1F5C4E;
+    --cream:#F6F1E7;
+    --paper:#FBF8F1;
+    --sumi:#4A4744;
+    --crimson:#7A2E2E;
+    --line:#D9D2C2;
+    padding-top:env(safe-area-inset-top,0px);
+    padding-bottom:env(safe-area-inset-bottom,0px);
+  }
+  *{box-sizing:border-box;}
+  html{scroll-padding-top:env(safe-area-inset-top,0px);}
+  body{
+    margin:0;
+    font-family:"Hiragino Kaku Gothic ProN","Hiragino Sans","Noto Sans JP",sans-serif;
+    color:var(--sumi);
+    background:var(--paper);
+  }
+  .mincho{font-family:"Hiragino Mincho ProN","Yu Mincho","Noto Serif JP",serif;}
+
+  /* ===== 構成案メタ情報 ===== */
+  .note-bar{
+    background:var(--ink);color:#fff;
+    padding:10px 16px;font-size:13px;line-height:1.7;
+  }
+  .note-bar strong{color:#9fd6c5;}
+
+  /* ===== サイトヘッダー ===== */
+  header.site{
+    background:var(--paper);border-bottom:1px solid var(--line);
+    position:sticky;top:env(safe-area-inset-top,0px);z-index:50;
+  }
+  .header-inner{
+    max-width:1180px;margin:0 auto;padding:14px 24px;
+    display:flex;align-items:center;justify-content:space-between;gap:24px;
+  }
+  .brand{display:flex;align-items:center;gap:12px;}
+  .brand-mark{
+    width:46px;height:46px;border-radius:50%;background:var(--ink);color:#9fd6c5;
+    display:flex;align-items:center;justify-content:center;font-size:11px;
+    letter-spacing:0.05em;flex-shrink:0;
+  }
+  .brand-text .name{font-size:18px;font-weight:700;color:var(--ink);letter-spacing:0.06em;}
+  .brand-text .sub{font-size:11px;color:var(--emerald-deep);letter-spacing:0.08em;}
+  nav.gnav{display:flex;gap:4px;flex-wrap:wrap;}
+  nav.gnav a{
+    color:var(--ink);text-decoration:none;font-size:14px;
+    padding:10px 12px;border-radius:4px;white-space:nowrap;
+  }
+  nav.gnav a:hover{background:rgba(46,125,107,0.1);}
+  nav.gnav a.current{color:var(--emerald-deep);font-weight:700;border-bottom:2px solid var(--emerald);}
+  .header-cta{display:flex;gap:8px;flex-shrink:0;align-items:center;}
+  .btn-reserve{
+    background:var(--crimson);color:#fff;padding:11px 20px;border-radius:3px;
+    font-size:14px;font-weight:700;text-decoration:none;white-space:nowrap;letter-spacing:0.03em;
+  }
+  .btn-lang{
+    display:flex;align-items:center;gap:5px;
+    border:1px solid var(--line);color:var(--ink);background:#fff;
+    padding:10px 14px;border-radius:3px;font-size:13px;text-decoration:none;white-space:nowrap;
+  }
+  .btn-lang:hover{border-color:var(--emerald);}
+  .btn-lang .caret{font-size:9px;opacity:0.6;}
+  @media (max-width:980px){nav.gnav{display:none;}}
+
+  /* ===== パンくず ===== */
+  .breadcrumb{max-width:1180px;margin:0 auto;padding:14px 24px 0;font-size:12px;color:#9a948a;}
+  .breadcrumb a{color:#9a948a;text-decoration:none;}
+  .breadcrumb a:hover{text-decoration:underline;}
+
+  /* ===== バッジ ===== */
+  .tag{
+    display:inline-block;font-size:11px;padding:3px 9px;border-radius:20px;
+    margin-left:8px;vertical-align:middle;letter-spacing:0.02em;
+  }
+  .tag-new{background:#E7F1EC;color:var(--emerald-deep);border:1px solid var(--emerald);}
+  .tag-edit{background:#FBEDE9;color:var(--crimson);border:1px solid var(--crimson);}
+  .tag-keep{background:#EFEDE6;color:#7a7468;border:1px solid #c9c2b3;}
+  .tag-smoke{background:#EFEDE6;color:#5a564c;border:1px solid #c9c2b3;font-weight:700;}
+
+  /* ===== メインビジュアル(動画背景ヒーロー) ===== */
+  .room-hero{
+    position:relative;min-height:400px;display:flex;align-items:center;justify-content:center;
+    color:#fff;text-align:center;overflow:hidden;
+  }
+  .room-hero-bg{
+    position:absolute;inset:0;
+    background:repeating-linear-gradient(120deg,#1f5c4e,#1f5c4e 36px,#2e7d6b 36px,#2e7d6b 72px);
+  }
+  .room-hero-overlay{
+    position:absolute;inset:0;
+    background:linear-gradient(180deg, rgba(12,30,28,0.32) 0%, rgba(12,30,28,0.66) 100%);
+    z-index:1;
+  }
+  .room-hero-video-tag{
+    position:absolute;top:16px;left:16px;z-index:2;
+    display:flex;align-items:center;gap:8px;
+    background:rgba(0,0,0,0.32);color:rgba(255,255,255,0.88);
+    font-size:11px;letter-spacing:0.05em;padding:6px 12px 6px 8px;border-radius:20px;
+  }
+  .room-hero-video-tag .play-icon{
+    width:18px;height:18px;border-radius:50%;border:1px solid rgba(255,255,255,0.75);
+    display:flex;align-items:center;justify-content:center;font-size:8px;flex-shrink:0;
+  }
+  .room-hero-content{position:relative;z-index:2;padding:60px 20px;}
+  .room-hero-content .eyebrow{font-size:12px;letter-spacing:0.2em;opacity:0.88;display:block;margin-bottom:10px;}
+  .room-hero-content h1{font-size:34px;margin:0 0 16px;letter-spacing:0.06em;}
+  .room-hero-content p{font-size:14px;line-height:2;max-width:600px;margin:0 auto;opacity:0.94;}
+  @media (max-width:760px){
+    .room-hero{min-height:360px;}
+    .room-hero-content h1{font-size:28px;}
+  }
+
+  /* ===== セクション共通 ===== */
+  section{padding:56px 24px;}
+  .section-inner{max-width:1180px;margin:0 auto;}
+  .section-head{text-align:center;margin-bottom:36px;}
+  .section-head .eyebrow{
+    font-size:12px;letter-spacing:0.2em;color:var(--emerald-deep);
+    display:block;margin-bottom:8px;
+  }
+  .section-head h2{font-size:26px;margin:0;color:var(--ink);letter-spacing:0.04em;}
+
+  /* ===== コピー／サブコピー／紹介文 ===== */
+  .room-copy{font-size:19px;color:var(--ink);letter-spacing:0.03em;margin:0 0 8px;}
+  .room-subcopy{font-size:13px;color:var(--emerald-deep);letter-spacing:0.04em;margin:0 0 14px;}
+  .room-intro{font-size:13.5px;line-height:1.95;color:var(--sumi);margin:0 0 16px;text-align:left;}
+
+  /* ===== ページ内ジャンプナビ + 定員フィルター ===== */
+  .room-jump{
+    background:#fff;border-bottom:1px solid var(--line);
+    position:sticky;top:calc(75px + env(safe-area-inset-top,0px));z-index:40;
+  }
+  .room-jump-inner{
+    max-width:1180px;margin:0 auto;padding:10px 24px;
+    display:flex;gap:6px;flex-wrap:wrap;justify-content:center;
+  }
+  .room-jump a{
+    font-size:13px;color:var(--sumi);text-decoration:none;
+    padding:8px 16px;border-radius:20px;border:1px solid var(--line);white-space:nowrap;
+  }
+  .room-jump a:hover{background:var(--cream);border-color:var(--emerald);}
+
+  .capacity-filter{
+    background:var(--cream);border-bottom:1px solid var(--line);
+  }
+  .capacity-filter-inner{
+    max-width:1180px;margin:0 auto;padding:10px 24px;
+    display:flex;align-items:center;gap:8px;flex-wrap:wrap;justify-content:center;
+  }
+  .cf-label{font-size:12px;color:var(--emerald-deep);letter-spacing:0.04em;margin-right:4px;}
+  .cf-btn{
+    font-size:12.5px;color:var(--sumi);background:#fff;border:1px solid var(--line);
+    padding:6px 14px;border-radius:20px;cursor:pointer;white-space:nowrap;
+  }
+  .cf-btn:hover{border-color:var(--emerald);}
+  .cf-btn.is-active{background:var(--emerald-deep);color:#fff;border-color:var(--emerald-deep);}
+  .cf-count{font-size:11.5px;color:#9a948a;margin-left:4px;}
+
+  /* ===== 間取り図チップ・モーダル ===== */
+  .floorplan-chip{
+    position:absolute;right:14px;bottom:14px;z-index:3;
+    display:flex;align-items:center;gap:6px;cursor:pointer;
+    background:rgba(255,255,255,0.94);color:var(--ink);
+    border:1px solid var(--line);border-radius:20px;
+    padding:7px 14px 7px 10px;font-size:11.5px;letter-spacing:0.02em;
+    box-shadow:0 2px 8px rgba(0,0,0,0.14);
+  }
+  .floorplan-chip:hover{border-color:var(--emerald);}
+  .floorplan-chip .fp-icon{font-size:13px;}
+  .floorplan-chip.small{padding:5px 11px 5px 8px;font-size:10.5px;right:10px;bottom:10px;}
+
+  /* ===== 写真ギャラリー(スライド＋サムネイル) ===== */
+  .gallery-main{position:relative;aspect-ratio:16/10;border-radius:4px;overflow:hidden;background:#eee;}
+  .gallery-slide{
+    position:absolute;inset:0;display:none;align-items:center;justify-content:center;
+    background:repeating-linear-gradient(135deg,#e4ded0,#e4ded0 16px,#d9d2c2 16px,#d9d2c2 32px);
+    color:#a39c8c;font-size:12.5px;letter-spacing:0.04em;text-align:center;padding:14px;
+  }
+  .gallery-slide.is-active{display:flex;}
+  .gallery-nav{
+    position:absolute;top:50%;transform:translateY(-50%);z-index:2;
+    background:rgba(255,255,255,0.88);border:none;width:32px;height:32px;border-radius:50%;
+    font-size:15px;line-height:1;cursor:pointer;color:var(--ink);
+  }
+  .gallery-nav:hover{background:#fff;}
+  .gallery-nav.prev{left:10px;}
+  .gallery-nav.next{right:10px;}
+  .gallery-count{
+    position:absolute;top:10px;left:10px;z-index:2;
+    background:rgba(0,0,0,0.45);color:#fff;font-size:10.5px;padding:3px 9px;border-radius:20px;
+  }
+  .gallery-thumbs{display:flex;gap:6px;margin-top:8px;overflow-x:auto;padding-bottom:2px;}
+  .gallery-thumb{
+    flex:0 0 auto;font-size:10.5px;color:var(--sumi);background:var(--cream);
+    border:1px solid var(--line);border-radius:4px;padding:6px 11px;cursor:pointer;white-space:nowrap;
+  }
+  .gallery-thumb.is-active{background:var(--emerald-deep);color:#fff;border-color:var(--emerald-deep);}
+
+  /* ===== 特典ボックス内の写真 ===== */
+  .perk-photo{
+    width:128px;height:128px;flex-shrink:0;border-radius:4px;
+    background:repeating-linear-gradient(135deg,#e4ded0,#e4ded0 10px,#d9d2c2 10px,#d9d2c2 20px);
+    display:flex;align-items:center;justify-content:center;
+    color:#a39c8c;font-size:11px;text-align:center;padding:6px;line-height:1.3;
+  }
+
+  .fp-modal{
+    position:fixed;inset:0;background:rgba(12,20,18,0.72);z-index:200;
+    display:none;align-items:center;justify-content:center;padding:24px;
+  }
+  .fp-modal.is-open{display:flex;}
+  .fp-modal-inner{
+    background:#fff;border-radius:8px;max-width:560px;width:100%;padding:28px;position:relative;
+  }
+  .fp-modal-close{
+    position:absolute;top:12px;right:14px;background:none;border:none;
+    font-size:16px;color:var(--sumi);cursor:pointer;line-height:1;
+  }
+  .fp-modal-title{font-size:15px;color:var(--ink);margin:0 0 12px;padding-right:20px;letter-spacing:0.02em;}
+  .fp-modal-image{
+    aspect-ratio:4/3;background:repeating-linear-gradient(45deg,#eef2ef,#eef2ef 12px,#dfe7e2 12px,#dfe7e2 24px);
+    border-radius:4px;display:flex;align-items:center;justify-content:center;
+    color:#7d8579;font-size:13px;text-align:center;padding:16px;margin-bottom:14px;
+  }
+  .fp-modal-caption{font-size:12.5px;color:var(--sumi);line-height:1.8;}
+
+  /* ===== 和室/洋室 個別タイプ一覧グリッド ===== */
+  .room-grid{
+    display:grid;grid-template-columns:repeat(2,1fr);gap:22px;margin-top:22px;
+  }
+  .room-card{
+    background:#fff;border:1px solid var(--line);border-radius:6px;overflow:hidden;
+  }
+  .room-card .room-photo{
+    position:relative;aspect-ratio:16/10;
+    background:repeating-linear-gradient(135deg,#e4ded0,#e4ded0 14px,#d9d2c2 14px,#d9d2c2 28px);
+    display:flex;align-items:center;justify-content:center;
+    color:#a39c8c;font-size:12px;letter-spacing:0.05em;text-align:center;padding:10px;
+  }
+  .room-card-body{padding:18px 20px 20px;}
+  .room-card-body h4{
+    margin:0 0 4px;font-size:15.5px;color:var(--ink);letter-spacing:0.02em;
+    display:flex;align-items:center;flex-wrap:wrap;gap:6px;
+  }
+  .room-card-body .room-meta{font-size:12.5px;color:var(--emerald-deep);margin-bottom:8px;}
+  .room-card-body .room-spec{font-size:12px;line-height:1.8;color:var(--sumi);margin:0;}
+  .room-card-body .room-spec b{color:var(--ink);font-weight:700;}
+  .room-card.is-filtered-out,.room-block.is-filtered-out{display:none;}
+  @media (max-width:760px){.room-grid{grid-template-columns:1fr;}}
+
+  /* ===== アメニティ ===== */
+  .amenity-box{
+    background:#fff;border:1px solid var(--line);border-radius:6px;
+    padding:22px 26px;margin-top:22px;
+  }
+  .amenity-box h5{margin:0 0 10px;font-size:14px;color:var(--emerald-deep);letter-spacing:0.03em;}
+  .amenity-list{display:flex;flex-wrap:wrap;gap:8px;margin:0;padding:0;list-style:none;}
+  .amenity-list li{
+    font-size:12.5px;color:var(--sumi);background:var(--cream);
+    padding:5px 12px;border-radius:20px;border:1px solid var(--line);
+  }
+
+  /* ===== インターネット予約限定特典 ===== */
+  .perk-box{
+    background:var(--cream);border:1px solid var(--emerald);border-radius:6px;
+    padding:16px 20px;margin:18px 0;display:flex;gap:12px;align-items:flex-start;
+  }
+  .perk-box .perk-icon{font-size:20px;flex-shrink:0;line-height:1.4;}
+  .perk-box .perk-text{font-size:13px;line-height:1.8;color:var(--sumi);}
+  .perk-box .perk-text b{
+    display:block;color:var(--emerald-deep);font-size:12px;letter-spacing:0.03em;margin-bottom:3px;
+  }
+
+  /* ===== 比較表(任意/後日実装候補) ===== */
+  .compare-note{text-align:center;margin-top:28px;}
+  .compare-note a{
+    display:inline-block;font-size:13.5px;color:var(--emerald-deep);
+    text-decoration:none;border-bottom:1px solid var(--emerald);padding-bottom:2px;
+  }
+
+  /* ===== 予約導線(空室検索窓) ===== */
+  .booking-bar{background:var(--ink);padding:22px 24px;}
+  .booking-inner{
+    max-width:1180px;margin:0 auto;display:flex;flex-wrap:wrap;gap:14px;
+    align-items:center;justify-content:space-between;
+  }
+  .booking-badge{
+    background:var(--emerald);color:#fff;padding:10px 18px;border-radius:3px;
+    font-size:13px;font-weight:700;letter-spacing:0.04em;white-space:nowrap;
+  }
+  .booking-form{display:flex;flex-wrap:wrap;gap:10px;flex:1;}
+  .booking-form .field{
+    background:#fff;border-radius:3px;padding:9px 14px;font-size:13px;
+    color:var(--sumi);min-width:140px;
+  }
+  .booking-form .field .label{font-size:11px;color:#9a948a;display:block;}
+  .btn-search{
+    background:var(--crimson);color:#fff;border:none;padding:12px 26px;
+    border-radius:3px;font-size:14px;font-weight:700;cursor:default;
+  }
+  .booking-links{display:flex;gap:10px;flex-wrap:wrap;width:100%;margin-top:10px;}
+  .booking-links a{
+    flex:1;text-align:center;background:rgba(255,255,255,0.08);color:#fff;
+    border:1px solid rgba(255,255,255,0.25);border-radius:3px;padding:10px 12px;
+    font-size:13px;text-decoration:none;min-width:160px;
+  }
+
+  /* ===== 設計メモ ===== */
+  .design-note{
+    margin-top:18px;background:#fff;border:1px dashed #c9c2b3;border-radius:4px;
+    padding:14px 18px;font-size:12.5px;color:#7a7468;line-height:1.8;
+  }
+  .design-note b{color:var(--emerald-deep);}
+
+  /* ===== フッター ===== */
+  footer.site{background:var(--ink);color:#cdd6d1;padding:56px 24px 28px;}
+  .footer-inner{max-width:1180px;margin:0 auto;display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:40px;}
+  .footer-col h4{color:#fff;font-size:13px;letter-spacing:0.08em;margin:0 0 16px;}
+  .footer-col ul{list-style:none;padding:0;margin:0;}
+  .footer-col li{margin-bottom:9px;}
+  .footer-col a{color:#cdd6d1;text-decoration:none;font-size:13px;}
+  .footer-bottom{
+    max-width:1180px;margin:36px auto 0;padding-top:20px;
+    border-top:1px solid rgba(255,255,255,0.12);font-size:12px;color:#8a948f;
+    display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;
+  }
+  @media (max-width:860px){.footer-inner{grid-template-columns:1fr;gap:28px;}}
+
+  /* ===== talkappi風 フローティングチャットボタン ===== */
+  .talkappi-fab{
+    position:fixed;right:20px;bottom:calc(20px + env(safe-area-inset-bottom,0px));z-index:70;
+    display:flex;align-items:center;gap:8px;
+    background:var(--emerald-deep);color:#fff;
+    padding:12px 18px 12px 14px;border-radius:30px;
+    text-decoration:none;box-shadow:0 6px 18px rgba(0,0,0,0.25);
+    font-size:12.5px;letter-spacing:0.02em;
+  }
+  .talkappi-fab .icon{
+    width:26px;height:26px;border-radius:50%;background:rgba(255,255,255,0.15);
+    display:flex;align-items:center;justify-content:center;font-size:15px;flex-shrink:0;
+  }
+  @media (max-width:600px){
+    .talkappi-fab span.label{display:none;}
+    .talkappi-fab{padding:12px;}
+  }
+
+  /* ===== 構成案3：見出し中央配置（構成案1準拠） ===== */
+  .room-copy-block{max-width:640px;margin:18px auto 0;}
+  .section-head .room-copy{font-size:20px;}
+  .section-head .room-subcopy{margin-bottom:16px;}
+  .room-intro{margin:0;}
+  .section-head h2{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:8px;}
+  .section-head h2 .tag{margin-left:0;}
+
+  /* ===== 構成案3：横幅いっぱいの写真（構成案1の特別室と同じ 16:7） ===== */
+  .gallery .gallery-main{aspect-ratio:16/7;border-radius:0;}
+  .gallery.standalone .gallery-main{border-radius:8px;}
+  .gallery .gallery-slide{font-size:13px;}
+  .room-block .gallery-thumbs{padding:8px 12px 0;margin-top:0;}
+  .gallery.standalone .gallery-thumbs{margin-top:8px;}
+
+  /* 部屋ブロック（写真＋詳細） */
+  .room-block{background:#fff;border:1px solid var(--line);border-radius:8px;overflow:hidden;}
+  .room-block-body{padding:28px 32px 30px;}
+  .room-block-body h3{
+    margin:0 0 6px;font-size:19px;color:var(--ink);letter-spacing:0.03em;
+    display:flex;align-items:center;flex-wrap:wrap;gap:8px;
+  }
+  .room-block-body h3 .tag{margin-left:0;}
+  .room-block-body .feature-badge{margin-bottom:12px;}
+  .room-desc{font-size:13.5px;line-height:1.9;color:var(--sumi);margin:0 0 18px;}
+  .room-block-body .stat-row{margin-top:12px;}
+  .feature-badge{
+    display:inline-block;background:var(--emerald-deep);color:#fff;
+    font-size:11px;font-weight:700;padding:5px 14px;border-radius:20px;letter-spacing:0.06em;
+  }
+  .stat-row{
+    display:flex;flex-wrap:wrap;gap:10px 28px;margin-bottom:16px;
+    padding-bottom:16px;border-bottom:1px solid var(--line);
+  }
+  .stat-item .stat-label{font-size:11px;color:var(--emerald-deep);letter-spacing:0.04em;display:block;margin-bottom:2px;}
+  .stat-item .stat-value{font-size:14.5px;color:var(--ink);}
+  .spec-line{font-size:12.5px;line-height:1.85;color:var(--sumi);margin:0;}
+  .spec-line b{color:var(--ink);font-weight:700;}
+  @media (max-width:760px){.room-block-body{padding:22px 20px 24px;}}
+
+  /* 和室4タイプ：PCは1行4枚、スマホは2列 */
+  .room-grid.four{grid-template-columns:repeat(4,1fr);gap:16px;}
+  .room-grid.four .room-card-body{padding:14px 16px 16px;}
+  .room-grid.four .room-card-body .room-meta{margin-bottom:0;}
+  @media (max-width:760px){.room-grid.four{grid-template-columns:repeat(2,1fr);gap:12px;}}
+
+  /* ===== 料理ページ：カードのテキスト・リンク ===== */
+  .room-card-body .card-text{font-size:12.5px;line-height:1.8;color:var(--sumi);margin:6px 0 10px;}
+  .card-link{font-size:12.5px;color:var(--emerald-deep);text-decoration:none;border-bottom:1px solid var(--emerald);padding-bottom:1px;}
+  .card-link:hover{opacity:0.8;}
+  .room-grid.three{grid-template-columns:repeat(3,1fr);gap:18px;}
+  @media (max-width:760px){.room-grid.three{grid-template-columns:1fr;}}
+
+  /* ===== 特徴チップ（食事処） ===== */
+  .chip-row{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 10px;}
+  .chip{font-size:11px;color:var(--emerald-deep);background:#E7F1EC;border:1px solid #bcd9cd;padding:3px 9px;border-radius:20px;}
+
+  /* ===== 季節注記 ===== */
+  .season-note{font-size:12px;color:#9a948a;text-align:center;margin:14px 0 0;}
+
+  /* ===== 子ページへのボタン ===== */
+  .more-wrap{text-align:center;margin-top:28px;}
+  .btn-more{
+    display:inline-block;background:var(--emerald-deep);color:#fff;text-decoration:none;
+    font-size:14px;padding:13px 34px;border-radius:3px;letter-spacing:0.04em;
+  }
+  .btn-more:hover{opacity:0.9;}
+
+  /* ===== 一品料理・地酒 リスト ===== */
+  .menu-cols{display:grid;grid-template-columns:2fr 1fr;gap:22px;margin-top:22px;}
+  .menu-cols .amenity-box{margin-top:0;}
+  @media (max-width:760px){.menu-cols{grid-template-columns:1fr;}}
+
+  /* ===== お食事のご相談 ===== */
+  .consult-list{margin:0;padding:0;list-style:none;}
+  .consult-list li{font-size:13px;line-height:1.85;padding:10px 0;border-bottom:1px solid var(--line);}
+  .consult-list li:last-child{border-bottom:none;}
+  .consult-list b{color:var(--ink);display:inline-block;min-width:9em;}
+  .consult-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px;}
+  .consult-actions a{
+    font-size:13px;text-decoration:none;color:var(--ink);background:#fff;
+    border:1px solid var(--line);border-radius:3px;padding:10px 16px;
+  }
+  .consult-actions a:hover{border-color:var(--emerald);}
+
+  /* ===== 日帰りランチへの誘導バナー ===== */
+  .lunch-banner{
+    max-width:1180px;margin:0 auto;display:flex;gap:20px;align-items:center;
+    background:#fff;border:1px solid var(--line);border-radius:8px;overflow:hidden;
+  }
+  .lunch-banner .perk-photo{width:220px;height:150px;border-radius:0;}
+  .lunch-banner-body{padding:18px 22px 18px 0;flex:1;}
+  .lunch-banner-body .eyebrow{font-size:11px;letter-spacing:0.2em;color:var(--emerald-deep);display:block;margin-bottom:4px;}
+  .lunch-banner-body h3{margin:0 0 6px;font-size:18px;color:var(--ink);}
+  .lunch-banner-body p{margin:0 0 10px;font-size:13px;line-height:1.8;}
+  @media (max-width:760px){
+    .lunch-banner{flex-direction:column;align-items:stretch;}
+    .lunch-banner .perk-photo{width:100%;height:160px;}
+    .lunch-banner-body{padding:0 20px 20px;}
+  }
+/* ===== 名物：囲炉裏（写真の上に文字） ===== */
+  .signature{position:relative;min-height:480px;display:flex;align-items:center;color:#fff;overflow:hidden;padding:0;}
+  .signature-bg{position:absolute;inset:0;background:repeating-linear-gradient(120deg,#2b211b,#2b211b 30px,#3c2e24 30px,#3c2e24 60px);}
+  .signature-bg span{position:absolute;top:16px;right:16px;font-size:11px;color:rgba(255,255,255,0.6);}
+  .signature-inner{position:relative;z-index:2;max-width:1180px;width:100%;margin:0 auto;padding:56px 24px;}
+  .signature-box{max-width:480px;}
+  .signature-box .eyebrow{font-size:12px;letter-spacing:0.2em;color:#e7c9a0;}
+  .signature-box h2{font-size:28px;margin:8px 0 16px;letter-spacing:0.06em;}
+  .signature-box p{font-size:14px;line-height:2.1;opacity:0.95;margin:0 0 18px;}
+  .signature-box .card-link{color:#fff;border-color:#e7c9a0;}
+
+  /* ===== お品書き（献立一例） ===== */
+  .oshinagaki{background:#fff;border:1px solid var(--line);border-radius:6px;padding:30px 34px;}
+  .oshinagaki h4{margin:0 0 4px;font-size:17px;color:var(--ink);text-align:center;letter-spacing:0.1em;}
+  .oshinagaki .sub{text-align:center;font-size:12px;color:#9a948a;margin:0 0 20px;}
+  .oshinagaki dl{display:grid;grid-template-columns:7em 1fr;margin:0;}
+  .oshinagaki dt,.oshinagaki dd{padding:9px 0;border-bottom:1px dotted var(--line);font-size:13px;}
+  .oshinagaki dt{color:var(--emerald-deep);letter-spacing:0.15em;}
+  .oshinagaki dd{margin:0;color:#9a948a;}
+  .dinner-cols{display:grid;grid-template-columns:1.2fr 1fr;gap:26px;margin-top:30px;align-items:start;}
+  @media (max-width:760px){.dinner-cols{grid-template-columns:1fr;}.oshinagaki{padding:22px 20px;}}
+
+  /* ===== 時間などの情報行 ===== */
+  .info-table{width:100%;border-collapse:collapse;background:#fff;border:1px solid var(--line);border-radius:6px;overflow:hidden;}
+  .info-table th,.info-table td{padding:13px 16px;border-bottom:1px solid var(--line);font-size:13px;text-align:left;vertical-align:top;line-height:1.8;}
+  .info-table th{width:11em;background:var(--cream);color:var(--ink);font-weight:700;}
+  .info-table tr:last-child th,.info-table tr:last-child td{border-bottom:none;}
+  .info-table td{color:#9a948a;}
+
+  /* ===== コースのリスト（コンパクト） ===== */
+  .course-list{display:flex;flex-direction:column;gap:12px;}
+  .course-item{display:flex;gap:14px;background:#fff;border:1px solid var(--line);border-radius:6px;overflow:hidden;}
+  .course-item .ph{width:120px;flex-shrink:0;background:repeating-linear-gradient(135deg,#e4ded0,#e4ded0 10px,#d9d2c2 10px,#d9d2c2 20px);display:flex;align-items:center;justify-content:center;font-size:10.5px;color:#a39c8c;text-align:center;padding:6px;}
+  .course-item .bd{padding:12px 14px 12px 0;}
+  .course-item h5{margin:0 0 4px;font-size:14px;color:var(--ink);}
+  .course-item p{margin:0 0 6px;font-size:12px;line-height:1.7;}
+
+  /* ===== 一品料理（価格付きカード） ===== */
+  .price{font-size:13px;color:var(--crimson);font-weight:700;margin:2px 0 6px;}
+
+  /* ===== 料理長 ===== */
+  .chef{display:grid;grid-template-columns:220px 1fr;gap:32px;align-items:center;max-width:900px;margin:0 auto;}
+  .chef .portrait{aspect-ratio:3/4;border-radius:6px;background:repeating-linear-gradient(135deg,#e4ded0,#e4ded0 12px,#d9d2c2 12px,#d9d2c2 24px);display:flex;align-items:center;justify-content:center;font-size:12px;color:#a39c8c;text-align:center;padding:10px;}
+  .chef blockquote{margin:0;font-size:15px;line-height:2.2;color:var(--ink);}
+  .chef .name{margin-top:14px;font-size:12.5px;color:var(--emerald-deep);}
+  @media (max-width:760px){.chef{grid-template-columns:1fr;}.chef .portrait{max-width:220px;margin:0 auto;}}
+
+  /* ===== 構成案2：食材カード ===== */
+  .ing-label{display:block;font-size:11px;letter-spacing:0.2em;color:var(--emerald-deep);margin-bottom:2px;}
+  .room-card-body h4.ing-title{font-size:19px;}
+  /* ===== 構成案2：コース切替リンク ===== */
+  .course-jump{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:18px;}
+  .course-jump a{font-size:13px;color:var(--emerald-deep);text-decoration:none;background:#fff;border:1px solid var(--emerald);padding:8px 18px;border-radius:20px;}
+  .room-block-body .btn-more{margin-top:20px;}
+  /* 夕食エリア内のコース */
+  #dinner{border-top:1px solid var(--line);border-bottom:1px solid var(--line);}
+  .course-unit{margin-top:56px;padding-top:56px;border-top:1px dashed #c9c2b3;}
+  .course-unit .section-head .course-title{font-size:23px;margin:0;color:var(--ink);letter-spacing:0.04em;display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:8px;}
+  .course-unit .section-head .course-title .tag{margin-left:0;}
+  .allplan-unit{border-top:none;padding-top:0;}
+  .allplan-box{max-width:1180px;margin:0 auto;text-align:center;background:#fff;border:1px solid var(--emerald);border-radius:8px;padding:36px 24px;}
+  .allplan-box .eyebrow{display:block;font-size:12px;letter-spacing:0.2em;color:var(--emerald-deep);margin-bottom:8px;}
+  .allplan-text{font-size:13.5px;line-height:1.9;margin:0 auto 20px;max-width:600px;}
+
+  /* ===== トップへ戻るボタン（中央下・羽衣ホテル型の丸ボタン） ===== */
+  .pagetop{
+    position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom,0px));z-index:65;
+    transform:translate(-50%,12px);opacity:0;pointer-events:none;
+    width:54px;height:54px;border-radius:50%;background:var(--ink);color:#fff;
+    display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;
+    text-decoration:none;box-shadow:0 4px 14px rgba(0,0,0,0.22);
+    transition:opacity .3s,transform .3s;
+  }
+  .pagetop.is-show{opacity:1;transform:translate(-50%,0);pointer-events:auto;}
+  .pagetop:hover{background:var(--emerald-deep);}
+  .pagetop .chev{width:11px;height:11px;border-top:2px solid #fff;border-left:2px solid #fff;transform:rotate(45deg);margin-top:6px;}
+  .pagetop .lbl{font-size:9.5px;letter-spacing:0.1em;}
+  /* スマホ：最下部でコピーライトとボタンが重ならないよう、フッター下に余白 */
+  @media (max-width:760px){footer.site{padding-bottom:calc(96px + env(safe-area-inset-bottom,0px));}}
+  html{scroll-behavior:smooth;}
+</style>
+<style>
+  .price-line{font-size:15px;font-weight:700;color:var(--ink);margin:6px 0 4px;}
+  .efficacy{font-size:12.5px;line-height:1.9;}
+  .info-table td.ok{color:var(--sumi);}
+  .card-copy{font-size:16px;color:var(--emerald-deep);margin:0 0 8px;line-height:1.6;}
+  .card-label{display:inline-block;font-size:11px;letter-spacing:0.08em;color:#fff;background:var(--emerald);padding:2px 10px;border-radius:2px;margin-bottom:8px;}
+  /* 美女づくりの湯：写真1枚＋説明文 */
+  .story-block{display:grid;grid-template-columns:1fr 1fr;gap:36px;align-items:center;margin-top:10px;}
+  .story-photo{aspect-ratio:4/3;border-radius:6px;background:repeating-linear-gradient(135deg,#e4ded0,#e4ded0 14px,#d9d2c2 14px,#d9d2c2 28px);display:flex;align-items:center;justify-content:center;color:#a39c8c;font-size:12.5px;text-align:center;padding:12px;}
+  .story-text p{font-size:14px;line-height:2.05;margin:0 0 14px;}
+  .story-text .facts{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px;}
+  @media (max-width:760px){.story-block{grid-template-columns:1fr;gap:20px;}}
+  /* 特別室の専用家族風呂：ほかの貸切風呂と区別 */
+  .special-bath{display:grid;grid-template-columns:1.1fr 1fr;margin-top:28px;background:var(--emerald-deep);color:#fff;border-radius:6px;overflow:hidden;}
+  .special-bath .sb-photo{min-height:260px;background:repeating-linear-gradient(135deg,#2f6e60,#2f6e60 14px,#285f53 14px,#285f53 28px);display:flex;align-items:center;justify-content:center;color:#cfe2db;font-size:12.5px;text-align:center;padding:12px;}
+  .special-bath .sb-body{padding:30px 32px;}
+  .special-bath .eyebrow{color:#d8c9a3;}
+  .special-bath h4{font-size:20px;margin:4px 0 6px;color:#fff;}
+  .special-bath .sb-sub{font-size:13px;color:#d8c9a3;margin:0 0 12px;letter-spacing:0.04em;}
+  .special-bath p{font-size:13.5px;line-height:1.95;margin:0 0 16px;color:#eef4f1;}
+  .special-bath .chip{background:transparent;border-color:#8fb8ab;color:#eef4f1;}
+  .special-bath a.sb-link{display:inline-block;background:#fff;color:var(--emerald-deep);text-decoration:none;font-size:13px;font-weight:700;padding:10px 18px;border-radius:3px;margin-top:6px;}
+  @media (max-width:760px){.special-bath{grid-template-columns:1fr;}.special-bath .sb-photo{min-height:200px;}.special-bath .sb-body{padding:22px 20px;}}
+  /* タトゥー */
+  .tattoo-box{background:#fff;border:1px solid var(--line);border-left:4px solid #A8432F;border-radius:6px;padding:22px 24px;margin-top:26px;}
+  .tattoo-box h5{margin:0 0 10px;font-size:15px;color:var(--ink);}
+  .tattoo-box p{font-size:13px;line-height:1.9;margin:0 0 10px;}
+  .tattoo-box ul{margin:0 0 10px;padding-left:1.2em;font-size:13px;line-height:1.9;}
+</style>
+</head>
+<body>
+
+<div class="note-bar">
+  このページは「温泉ページ」の<strong>構成案（第2版）</strong>です。料理ページ構成案2（採用版）と同じ<strong>ストーリー型</strong>で、「美女づくりの湯 → 大浴場・露天風呂 → 貸切風呂 → ご利用案内」の順に読ませます。型は客室ページ構成案3・料理ページ構成案2にそろえています。実際のデザイン（フォント・配色・写真・動画）とは異なります。<br>
+  第1版からの主な変更：①「美女づくりの湯」を説明文＋写真1枚に　②大浴場に入浴時間（9:00〜11:30は清掃）・20:00の男女入替を反映　③四季の露天風呂・湯上がりのひとときを削除（川根茶は大浴場・露天風呂の設備に）　④貸切風呂にコピーを追加し、特別室の専用家族風呂を別デザインに　⑤適応症・禁忌症を日本温泉協会の掲載内容から抜粋　⑥タトゥー・刺青の案内を新設<br>
+  バッジの意味：<span class="tag tag-new">新規</span>新規作成 　<span class="tag tag-edit">要調整</span>現行から内容変更・要確認 　<span class="tag tag-keep">継続</span>現行サイトの内容を流用
+</div>
+
+<!-- ===================== ヘッダー ===================== -->
+<header class="site">
+  <div class="header-inner">
+    <div class="brand">
+      <div class="brand-mark">翠紅苑</div>
+      <div class="brand-text">
+        <div class="name">寸又峡温泉 翠紅苑</div>
+        <div class="sub">SUIKOEN</div>
+      </div>
+    </div>
+    <nav class="gnav">
+      <a href="#">TOP</a>
+      <a href="#">観光</a>
+      <a href="#">過ごし方</a>
+      <a href="#">料理</a>
+      <a href="#" class="current">温泉</a>
+      <a href="#">客室</a>
+      <a href="#">日帰りランチ・入浴</a>
+      <a href="#">アクセス</a>
+    </nav>
+    <div class="header-cta">
+      <a class="btn-reserve" href="#cta">空室／予約</a>
+      <a class="btn-lang" href="#">🌐 日本語<span class="caret">▾</span></a>
+    </div>
+  </div>
+</header>
+
+<div class="breadcrumb"><a href="#">TOP</a> &gt; 温泉</div>
+
+<!-- ===================== メインビジュアル(動画背景) ===================== -->
+<div class="room-hero">
+  <div class="room-hero-bg"></div>
+  <div class="room-hero-overlay"></div>
+  <div class="room-hero-video-tag"><span class="play-icon">▶</span>動画：露天風呂の湯けむり・水面・木々の揺れ(10秒ループ)</div>
+  <div class="room-hero-content">
+    <span class="eyebrow">HOT SPRING</span>
+    <h1 class="mincho">温泉</h1>
+    <p>南アルプスの麓に湧く、とろりとした肌ざわりの「美女づくりの湯」。<br>山あいの静けさに包まれる露天風呂で、旅の疲れをほどいてください。<span class="tag tag-new">新規</span></p>
+  </div>
+</div>
+<div class="design-note" style="max-width:1180px;margin:18px auto 0;">
+  <b>設計メモ(メインビジュアル)：</b>客室・料理ページと同じく短い無音ループ動画です。露天風呂の湯けむりや水面、まわりの木々が揺れるカットを想定しています。動画を用意しない場合は、同じ枠に露天風呂の写真を1枚表示します。<b>入浴シーンの撮影（モデルの有無）と、撮影時に貸切にできるかをご確認ください。</b>
+</div>
+
+<!-- ===================== 導入：湯への思い ===================== -->
+<section style="background:var(--paper);padding-bottom:24px;">
+  <div class="section-inner">
+    <div class="section-head" style="margin-bottom:0;">
+      <div class="room-copy-block">
+        <p class="room-copy mincho">秘境の奥から、湯を引いて。<span class="tag tag-new">新規</span></p>
+        <p class="room-intro">翠紅苑の湯は、夢のつり橋よりさらに上流、4km奥の源泉から引いている寸又峡温泉です。とろりとした湯ざわりで、湯上がりの肌がなめらかになることから「美女づくりの湯」と呼ばれてきました。つり橋を歩いた一日の終わりに、山あいの露天風呂で、ゆっくりと体をほどいてください。<span class="tag tag-edit">要調整</span></p>
+      </div>
+    </div>
+    <div class="design-note">
+      <b>設計メモ：</b>料理ページの冒頭（料理への思い）と同じく、はじめに湯の特徴を短く伝えます。「源泉は4km上流から引湯」は、現行サイトでは加温の理由として表の中にだけ書かれていますが、秘境らしさを伝える材料になるので導入文に使いました。寸又峡温泉の観光サイトでは源泉は夢のつり橋より上流とされているので、観光（つり橋）とのつながりも出しています。
+    </div>
+  </div>
+</section>
+
+<!-- ===================== ページ内ジャンプナビ ===================== -->
+<div class="room-jump">
+  <div class="room-jump-inner">
+    <a href="#quality">美女づくりの湯</a>
+    <a href="#daiyokujo">大浴場・露天風呂</a>
+    <a href="#private">貸切風呂</a>
+    <a href="#guide">ご利用案内</a>
+  </div>
+</div>
+
+<!-- ===================== 美女づくりの湯（説明文＋写真1枚） ===================== -->
+<section id="quality" style="background:var(--cream);">
+  <div class="section-inner">
+    <div class="section-head">
+      <span class="eyebrow">SPRING QUALITY</span>
+      <h2 class="mincho">美女づくりの湯<span class="tag tag-keep">継続</span></h2>
+      <div class="room-copy-block">
+        <p class="room-copy mincho">とろりと、肌になじむ湯。<span class="tag tag-new">新規</span></p>
+        <p class="room-subcopy">寸又峡温泉が「美女づくりの湯」と呼ばれる理由</p>
+      </div>
+    </div>
+
+    <div class="story-block">
+      <div class="story-photo">[ 写真：湯上がりにくつろぐ様子 ]<br>（無ければ［ 湯口・湯面のアップ ］）</div>
+      <div class="story-text">
+        <p>寸又峡温泉は、pH8.9のアルカリ性の硫黄泉。かすかに硫黄が香り、湯の中には、さわるとぬるりとする湯の花がただよいます。<span class="tag tag-new">新規</span></p>
+        <p>アルカリ性の湯は肌の古い角質をやわらかくするといわれ、湯上がりの肌はつるりとなめらかに。これが「美女づくりの湯」と呼ばれる理由です。<span class="tag tag-new">新規</span></p>
+        <p>武田信玄の隠し湯という言い伝えも残る、山あいの古い湯です。<span class="tag tag-edit">要調整</span></p>
+        <div class="facts chip-row"><span class="chip">アルカリ性単純硫黄泉</span><span class="chip">pH8.9</span><span class="chip">源泉は夢のつり橋の上流</span></div>
+      </div>
+    </div>
+
+    <div class="design-note">
+      <b>設計メモ：</b>3つのPRカードをやめ、説明文と写真1枚にしました（PCは左に写真・右に文章、スマホは写真の下に文章）。説明文は、寸又峡温泉の観光サイト（夢のつり橋・寸又峡）の「寸又峡温泉について」を参考に書いています。泉質・pH・湯の花・角質の話・武田信玄の隠し湯の言い伝えは、このページの内容です。細かい泉質・適応症の表はページ下の「ご利用案内」にまとめています。<br>
+      <b>確認事項：</b>①泉質の表記。観光サイトは「pH8.9のアルカリ性単純硫黄泉」、日本温泉協会のページは「硫黄泉」、現行の翠紅苑サイトは「アルカリ単純硫黄泉」と「単純硫黄泉」の両方を使っています。翠紅苑の温泉分析書の表記に合わせてください　②「武田信玄の隠し湯」の言い伝えを載せてよいか（言い伝えであることがわかる書き方にしています）。
+    </div>
+  </div>
+</section>
+
+<!-- ===================== 大浴場・露天風呂 ===================== -->
+<section id="daiyokujo" style="background:var(--paper);">
+  <div class="section-inner">
+    <div class="section-head">
+      <span class="eyebrow">OPEN-AIR BATH</span>
+      <h2 class="mincho">大浴場・露天風呂<span class="tag tag-keep">継続</span></h2>
+      <div class="room-copy-block">
+        <p class="room-copy mincho">山の気配を、湯船から。<span class="tag tag-new">新規</span></p>
+        <p class="room-subcopy">2つの大浴場に、それぞれ内湯と露天風呂</p>
+        <p class="room-intro">聞こえるのは、風に揺れる木々と湯の音だけ。秘境の山あいならではの静けさの中で、湯に浸かる時間をお楽しみください。大浴場は夜20時に男女が入れ替わるので、2つのお風呂をどちらも味わえます。清掃時間のほかは夜通し入れるので、夜更けや早朝の湯あみもおすすめです。<span class="tag tag-edit">要調整</span></p>
+      </div>
+    </div>
+    <div class="room-block">
+      <div class="gallery">
+        <div class="gallery-main" id="gallery-rotenburo">
+          <div class="gallery-slide is-active">[ 写真：浴場A 露天風呂（横幅いっぱいの大きな写真） ]</div>
+          <div class="gallery-slide">[ 写真：浴場A 内湯 ]</div>
+          <div class="gallery-slide">[ 写真：浴場B 露天風呂 ]</div>
+          <div class="gallery-slide">[ 写真：浴場B 内湯 ]</div>
+          <div class="gallery-slide">[ 写真：脱衣所（冷たい川根茶） ]</div>
+          <span class="gallery-count" id="gallery-rotenburo-count">1 / 5</span>
+          <button class="gallery-nav prev" onclick="galleryNav('gallery-rotenburo',-1)">‹</button>
+          <button class="gallery-nav next" onclick="galleryNav('gallery-rotenburo',1)">›</button>
+        </div>
+        <div class="gallery-thumbs">
+          <div class="gallery-thumb is-active" onclick="gallerySet('gallery-rotenburo',0)">露天風呂A</div>
+          <div class="gallery-thumb" onclick="gallerySet('gallery-rotenburo',1)">内湯A</div>
+          <div class="gallery-thumb" onclick="gallerySet('gallery-rotenburo',2)">露天風呂B</div>
+          <div class="gallery-thumb" onclick="gallerySet('gallery-rotenburo',3)">内湯B</div>
+          <div class="gallery-thumb" onclick="gallerySet('gallery-rotenburo',4)">脱衣所</div>
+        </div>
+      </div>
+      <div class="room-block-body">
+        <span class="feature-badge">20:00に男女入替　2つのお風呂をお楽しみいただけます</span>
+        <div class="stat-row">
+          <div class="stat-item"><span class="stat-label">浴場</span><span class="stat-value">男湯・女湯とも 内湯1・露天風呂1</span></div>
+          <div class="stat-item"><span class="stat-label">入浴時間</span><span class="stat-value">11:30〜翌9:00（9:00〜11:30は清掃）</span></div>
+          <div class="stat-item"><span class="stat-label">男女入替</span><span class="stat-value">20:00</span></div>
+        </div>
+        <div class="amenity-box" style="margin-top:20px;">
+          <h5>脱衣所の設備・アメニティ</h5>
+          <ul class="amenity-list"><li>冷たい川根茶（湯上がりに）</li><li>［シャンプー・リンス・ボディソープ 要確認］</li><li>［ドライヤー 要確認］</li><li>［化粧水など 要確認］</li><li>［鍵付きロッカー・貴重品入れ 要確認］</li></ul>
+        </div>
+      </div>
+    </div>
+
+    <div class="design-note">
+      <b>設計メモ：</b>客室ページの特別室・料理ページの各コースと同じ「見出し中央＋横幅いっぱいの写真ギャラリー＋詳細」のブロックです。2つの大浴場の違いは言葉では説明せず、写真で見せます。ギャラリーの名前は仮に「A・B」としています（20時に入れ替わるため「男湯・女湯」の名前は付けていません）。<br>
+      湯上がりの冷たい川根茶は大浴場・露天風呂だけのサービスなので、脱衣所の設備に入れました（貸切風呂には書いていません）。<br>
+      <b>確認事項：</b>①ギャラリーの浴場の呼び名（A・Bのままにするか、「○○の湯」など名前があるか）　②入替前（〜20:00）はどちらが男湯か、を載せるか　③脱衣所のアメニティ　④入浴時間の書き方。「11:30〜翌9:00」で合っているか（チェックイン前の日帰り入浴の時間帯も含まれます）。
+    </div>
+  </div>
+</section>
+
+<!-- ===================== 貸切風呂 ===================== -->
+<section id="private" style="background:var(--cream);">
+  <div class="section-inner">
+    <div class="section-head">
+      <span class="eyebrow">PRIVATE BATH</span>
+      <h2 class="mincho">貸切風呂<span class="tag tag-edit">要調整</span></h2>
+      <div class="room-copy-block">
+        <p class="room-copy mincho">ご家族だけで、気兼ねなく。<span class="tag tag-new">新規</span></p>
+        <p class="room-subcopy">美女づくりの湯を、貸切でゆっくりと</p>
+        <p class="room-intro">小さなお子さま連れのご家族、ご夫婦やカップル、大浴場が気になる方にも。翠紅苑には、時間で貸し切れる家族風呂が2つあります。<span class="tag tag-new">新規</span></p>
+      </div>
+    </div>
+
+    <div class="room-grid">
+      <div class="room-card">
+        <div class="room-photo">[ 写真：家族風呂 ]</div>
+        <div class="room-card-body">
+          <span class="card-label">貸切</span>
+          <p class="card-copy mincho">家族水入らずで、のんびりと。<span class="tag tag-new">新規</span></p>
+          <h4 class="mincho ing-title">家族風呂</h4>
+          <p class="price-line">45分　3,500円（税込）<span class="tag tag-keep">継続</span></p>
+          <p class="card-text">美女づくりの湯を、ご家族やお連れさまだけで楽しめる貸切のお風呂です。小さなお子さまとご一緒でも、周りを気にせずお入りいただけます。</p>
+        </div>
+      </div>
+      <div class="room-card">
+        <div class="room-photo">[ 写真：らせんスロープ式家族風呂 ]</div>
+        <div class="room-card-body">
+          <span class="card-label">バリアフリー</span>
+          <p class="card-copy mincho">車いすのまま、湯船のそばへ。<span class="tag tag-new">新規</span></p>
+          <h4 class="mincho ing-title">らせんスロープ式家族風呂</h4>
+          <p class="price-line">60分　3,000円（税込）<span class="tag tag-keep">継続</span></p>
+          <p class="card-text">らせん状のスロープで、車いすのまま湯船の近くまで入れる貸切のお風呂です。体の不自由な方も、ご家族と一緒に温泉を楽しめます。</p>
+          <div class="chip-row"><span class="chip">車いす対応</span><span class="chip">スロープ</span></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="amenity-box" style="margin-top:22px;">
+      <h5>家族風呂のご利用について</h5>
+      <ul class="consult-list">
+        <li><b>ご予約</b>［ご宿泊予約時／チェックイン時にフロントで／当日空いていれば など 要確認］</li>
+        <li><b>ご利用時間</b>［受付時間・最終枠 要確認］</li>
+        <li><b>お支払い</b>［チェックアウト時に精算 など 要確認］</li>
+        <li><b>日帰りのお客様</b>［家族風呂を日帰りで利用できるか 要確認］</li>
+      </ul>
+    </div>
+
+    <!-- 特別室の専用家族風呂（別デザイン） -->
+    <div class="special-bath">
+      <div class="sb-photo">[ 写真：特別室の専用家族風呂 ]</div>
+      <div class="sb-body">
+        <span class="eyebrow">SPECIAL ROOM ONLY</span>
+        <h4 class="mincho">特別室の専用家族風呂</h4>
+        <p class="sb-sub">1室限定・特別室にご宿泊の方だけのお風呂</p>
+        <p>特別室には、温泉を引いた専用の家族風呂が付いています。予約も時間の制限もなく、お好きなときに、お好きなだけ。美女づくりの湯を、お部屋で独り占めしてください。<span class="tag tag-new">新規</span></p>
+        <div class="chip-row"><span class="chip">温泉</span><span class="chip">客室専用</span><span class="chip">1室限定</span></div>
+        <a class="sb-link" href="#">特別室を見る（客室ページ）&gt;</a>
+      </div>
+    </div>
+
+    <div class="design-note">
+      <b>設計メモ：</b>家族風呂とらせんスロープ式家族風呂は2枚のカードで並べ（スマホは縦1列）、それぞれラベル（貸切／バリアフリー）とコピーを入れました。特別室の専用家族風呂は、時間貸しではなく客室に付いたお風呂なので、カードの外に出し、<b>深緑の背景・横長のレイアウト</b>にして区別しています。客室ページの特別室へのボタンを置きます。<br>
+      らせんスロープ式家族風呂はほかの宿との違いになる設備なので、「翠紅苑について」・よくある質問・英語ページにもバリアフリー情報として載せることをおすすめします。<br>
+      <b>確認事項：</b>①料金・時間が今も現行サイトのとおりか　②家族風呂の予約方法と受付時間　③特別室の家族風呂は時間の制限なく入れるか（紹介文で「時間の制限もなく」と書いています）　④らせんスロープ式家族風呂は、車いすの方がいない場合でも利用できるか。
+    </div>
+  </div>
+</section>
+
+<!-- ===================== ご利用案内（温泉の詳細） ===================== -->
+<section id="guide" style="background:var(--paper);">
+  <div class="section-inner" style="max-width:900px;">
+    <div class="section-head">
+      <span class="eyebrow">INFORMATION</span>
+      <h2 class="mincho">温泉のご利用案内<span class="tag tag-keep">継続</span></h2>
+      <div class="room-copy-block"><p class="room-subcopy">泉質・適応症・入浴時間など</p></div>
+    </div>
+    <table class="info-table">
+      <tr><th>泉質</th><td>アルカリ性単純硫黄泉（pH8.9）［温泉分析書の表記で要確認］</td></tr>
+      <tr><th>泉温</th><td class="ok">43℃</td></tr>
+      <tr><th>泉質別適応症</th><td class="ok efficacy">アトピー性皮膚炎、尋常性乾癬、慢性湿疹、表皮化膿症<span class="tag tag-edit">要調整</span></td></tr>
+      <tr><th>一般的適応症</th><td class="ok efficacy">筋肉若しくは関節の慢性的な痛み又はこわばり（関節リウマチ、変形性関節症、腰痛症、神経痛、五十肩、打撲、捻挫などの慢性期）、運動麻痺における筋肉のこわばり、冷え性、末梢循環障害、胃腸機能の低下（胃がもたれる、腸にガスがたまるなど）、軽症高血圧、耐糖能異常（糖尿病）、軽い高コレステロール血症、軽い喘息又は肺気腫、痔の痛み、自律神経不安定症、ストレスによる諸症状（睡眠障害、うつ状態など）、病後回復期、疲労回復、健康増進<span class="tag tag-edit">要調整</span></td></tr>
+      <tr><th>泉質別禁忌症</th><td class="ok efficacy">皮膚又は粘膜の過敏な人、高齢者の皮膚乾燥症<span class="tag tag-new">新規</span></td></tr>
+      <tr><th>一般的禁忌症</th><td class="ok efficacy">病気の活動期（特に熱のあるとき）、活動性の結核、進行した悪性腫瘍又は高度の貧血など身体衰弱の著しい場合、少し動くと息苦しくなるような重い心臓又は肺の病気、むくみのあるような重い腎臓の病気、消化管出血、目に見える出血があるとき、慢性の病気の急性増悪期<span class="tag tag-new">新規</span></td></tr>
+      <tr><th>加温</th><td class="ok">源泉を4km上流から引いているため、適温を保つよう加温しています</td></tr>
+      <tr><th>循環・ろ過</th><td class="ok">大浴場は循環ろ過装置を使用しています</td></tr>
+      <tr><th>消毒</th><td class="ok">大浴場は塩素系薬剤を使用しています（静岡県条例の基準に基づく）</td></tr>
+      <tr><th>客室内の浴室</th><td class="ok">温泉は使用していません（特別室の専用家族風呂は温泉です）</td></tr>
+      <tr><th>大浴場の入浴時間</th><td class="ok">11:30〜翌9:00（9:00〜11:30は清掃のためご入浴いただけません）／20:00に男女入替</td></tr>
+      <tr><th>家族風呂</th><td class="ok">家族風呂 45分 3,500円（税込）／らせんスロープ式家族風呂 60分 3,000円（税込）</td></tr>
+      <tr><th>タオル</th><td>［客室にご用意 など 要確認］</td></tr>
+      <tr><th>お子さま</th><td>［おむつが取れていないお子さまの入浴 など 要確認］</td></tr>
+    </table>
+
+    <!-- タトゥー・刺青 -->
+    <div class="tattoo-box" id="tattoo">
+      <h5>刺青・タトゥーのある方へ<span class="tag tag-new">新規</span><span class="tag tag-edit">要調整</span></h5>
+      <p>刺青・タトゥー（シール・ペイントを含む）のある方は、大浴場・露天風呂をご利用いただけません。</p>
+      <p>ただし、当館指定のカバーシール（11cm×20cm）2枚までで覆えるサイズであれば、シールを貼ったうえでご利用いただけます。カバーシールはフロントで販売しています（1枚110円・税込）。</p>
+      <ul>
+        <li>カバーシールのサイズを超える場合や、シールのご使用をお断りされる場合は、ご利用をお断りします。</li>
+        <li>［家族風呂・特別室の専用家族風呂は、カバーシールなしでご利用いただけます 要確認］</li>
+        <li>お申し出なくご利用されたことがわかった場合は、ご利用をお断りします。</li>
+      </ul>
+    </div>
+
+    <div class="consult-actions" style="justify-content:center;">
+      <a href="#">📞 0547-59-3100（8:00〜20:30）</a>
+      <a href="#">✉ お問い合わせフォーム</a>
+      <a href="#">？ よくある質問</a>
+    </div>
+    <div class="design-note">
+      <b>設計メモ：</b>現行サイトの泉質表に、入浴時間・家族風呂・タオルなどの案内を加え、料理ページの「お食事のご利用案内」と同じ表形式にまとめました。加温・循環ろ過・消毒は現行どおり明記します。<br>
+      <b>適応症・禁忌症：</b>現行サイトの「効能」の一覧（糖尿病などを含む古い書き方）をやめ、日本温泉協会の寸又峡温泉のページ（spa.or.jp）にある泉質別・一般的の適応症と禁忌症に置き換えました。2014年に見直された国の基準に沿った書き方です。<br>
+      <b>タトゥー：</b>ご提供のポスター（カバーシール11cm×20cm・2枚まで・フロントで110円）の方式で文案を作りました。参考にした3つの宿は方針が分かれていて、ホテルニューアカオはシールなどで他のお客様から見えない状態なら利用可、ニュー八景園とサンミ倶楽部はタトゥーシールも含めて一律お断りです。どの宿も貸切風呂の扱いは書いていません。翠紅苑は家族風呂があるので、「大浴場はカバーシール、家族風呂はシールなしで可」と書ければ、インバウンドのお客様にもわかりやすい案内になります。英語などの表記は多言語機能（shutto翻訳）で表示するため、日本語のみで作成しています。よくある質問・AIチャットにも同じ内容で登録します。<br>
+      <b>確認事項：</b>①ポスターの方式（カバーシール2枚まで・110円）が翠紅苑の方針と同じか　②家族風呂・特別室の家族風呂ではタトゥーを気にせず入れるか　③館内（大浴場以外）でもシールが必要か（ポスターは「館内ご滞在中はカバーシールをご利用」としています）　④泉質の正式な表記　⑤タオル・お子さまの入浴についての方針。
+    </div>
+  </div>
+</section>
+
+<!-- ===================== 日帰り入浴への誘導 ===================== -->
+<div style="background:var(--cream);padding:56px 24px;">
+  <div class="lunch-banner">
+    <div class="perk-photo">[ 写真：露天風呂 または 日帰りの入口 ]</div>
+    <div class="lunch-banner-body">
+      <span class="eyebrow">DAY USE</span>
+      <h3 class="mincho">日帰り入浴のご案内<span class="tag tag-edit">要調整</span></h3>
+      <p>夢のつり橋の観光のあとに。ご宿泊でない方も、美女づくりの湯をご利用いただけます。昼食と組み合わせた日帰りプランもございます。</p>
+      <a class="card-link" href="#">日帰りランチ・入浴を見る &gt;</a>
+    </div>
+  </div>
+  <div class="design-note" style="max-width:1180px;margin:18px auto 0;">
+    <b>設計メモ：</b>現行の温泉ページにある「日帰り入浴のご案内」（お一人様900円・タオル付き・11:30〜18:00、週末16:00〜18:00の混雑時はお断りする場合あり）は、サイトマップのとおり「日帰りランチ・入浴」ページへ移し、ここでは誘導バナーだけにします。料理ページの「日帰りランチのご案内」と同じ形です。<br>
+    なお、現行トップページにある千頭温泉・接岨峡温泉（若返りの湯）の紹介は、宿の温泉ではないため「周辺・観光」ページで扱う想定です。
+  </div>
+</div>
+
+<!-- ===================== 予約導線(空室検索窓) ===================== -->
+<div class="booking-bar" id="cta">
+  <div class="booking-inner">
+    <div class="booking-badge">ベストレート保証｜公式サイトが一番お得です</div>
+    <div class="booking-form">
+      <div class="field"><span class="label">宿泊日</span>2026/04/01</div>
+      <div class="field"><span class="label">人数</span>2名様</div>
+      <button class="btn-search">空室検索</button>
+    </div>
+    <div class="booking-links">
+      <a href="#">宿泊プラン一覧</a>
+      <a href="#">空室カレンダー</a>
+      <a href="#">予約確認・キャンセル</a>
+    </div>
+  </div>
+</div>
+<div style="height:56px;"></div>
+
+<!-- ===================== フッター ===================== -->
+<footer class="site">
+  <div class="footer-inner">
+    <div class="footer-col">
+      <h4 class="mincho">寸又峡温泉 翠紅苑</h4>
+      <p style="font-size:13px;line-height:1.9;color:#aab5af;">
+        〒428-0405<br>
+        静岡県榛原郡川根本町千頭279<br>
+        TEL：<span style="font-size:1.1em;font-weight:700;color:#fff;">0547-59-3100</span><br>
+        E-mail：mail@suikoen.jp
+      </p>
+    </div>
+    <div class="footer-col">
+      <h4>サイトメニュー</h4>
+      <ul>
+        <li><a href="#">観光</a></li>
+        <li><a href="#">過ごし方</a></li>
+        <li><a href="#">料理</a></li>
+        <li><a href="#">温泉</a></li>
+        <li><a href="#">客室</a></li>
+        <li><a href="#">日帰りランチ・入浴</a></li>
+        <li><a href="#">アクセス</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>その他</h4>
+      <ul>
+        <li><a href="#">よくある質問</a></li>
+        <li><a href="#">お知らせ</a></li>
+        <li><a href="#">宿泊規約</a></li>
+        <li><a href="#">プライバシーポリシー</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <div>Copyright (C) Okuoi Kanko Hotel SUIKOEN Inc.</div>
+  </div>
+</footer>
+
+<!-- ===================== talkappi風 フローティングチャットボタン ===================== -->
+<a class="talkappi-fab" href="#">
+  <span class="icon">💬</span>
+  <span class="label">AIチャットで質問</span>
+</a>
+
+<script>
+  function gallerySet(containerId, idx){
+    var container = document.getElementById(containerId);
+    var wrap = container.closest('.gallery');
+    var slides = container.querySelectorAll('.gallery-slide');
+    var thumbs = wrap.querySelectorAll('.gallery-thumb');
+    slides.forEach(function(s,i){ s.classList.toggle('is-active', i === idx); });
+    thumbs.forEach(function(t,i){ t.classList.toggle('is-active', i === idx); });
+    var counter = document.getElementById(containerId + '-count');
+    if(counter){ counter.textContent = (idx + 1) + ' / ' + slides.length; }
+  }
+  function galleryNav(containerId, delta){
+    var container = document.getElementById(containerId);
+    var slides = container.querySelectorAll('.gallery-slide');
+    var current = 0;
+    slides.forEach(function(s,i){ if(s.classList.contains('is-active')) current = i; });
+    gallerySet(containerId, (current + delta + slides.length) % slides.length);
+  }
+</script>
+
+<!-- ===================== トップへ戻る ===================== -->
+<a class="pagetop" id="pagetop" href="#" aria-label="ページの先頭へ戻る"><span class="chev"></span><span class="lbl">TOP</span></a>
+
+<script>
+  (function(){
+    var btn=document.getElementById('pagetop');
+    function onScroll(){ btn.classList.toggle('is-show', window.scrollY > 600); }
+    window.addEventListener('scroll', onScroll, {passive:true}); onScroll();
+    btn.addEventListener('click', function(e){ e.preventDefault(); window.scrollTo({top:0, behavior:'smooth'}); });
+  })();
+</script>
+</body>
+</html>
