@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>周辺・観光ページ 構成案1｜寸又峡温泉 翠紅苑</title>
+<style>
+:root{--ink:#1C2B2B;--emerald:#2E7D6B;--emerald-deep:#1F5C4E;--cream:#F6F1E7;--paper:#FBF8F1;--sumi:#4A4744;--crimson:#7A2E2E;--line:#D9D2C2}
+*{box-sizing:border-box}
+body{margin:0;font-family:"Hiragino Kaku Gothic ProN","Hiragino Sans","Noto Sans JP",sans-serif;color:var(--sumi);background:var(--paper);line-height:1.8}
+.mincho{font-family:"Hiragino Mincho ProN","Yu Mincho","Noto Serif JP",serif}
+a{color:inherit}
+.note-bar{background:var(--ink);color:#fff;text-align:center;padding:10px 16px;font-size:13px;line-height:1.7}
+.note-bar strong{color:#9fd6c5}
+.tbd{display:inline-block;background:#FBEDE9;color:var(--crimson);border:1px solid var(--crimson);border-radius:20px;font-size:11px;padding:1px 9px;margin-left:8px;vertical-align:middle}
+.memo{max-width:1180px;margin:14px auto 0;border:1px dashed #c9c2b3;background:#fff;border-radius:4px;padding:10px 16px;font-size:12.5px;color:#7a7468}
+.memo b{color:var(--emerald-deep)}
+header.site{background:var(--paper);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:50}
+.header-inner{max-width:1180px;margin:0 auto;padding:14px 24px;display:flex;align-items:center;justify-content:space-between;gap:24px}
+.brand .name{font-size:18px;font-weight:700;color:var(--ink);letter-spacing:.06em}
+.brand .sub{font-size:11px;color:var(--emerald-deep);letter-spacing:.08em}
+nav.gnav{display:flex;gap:4px;flex-wrap:wrap}
+nav.gnav a{text-decoration:none;font-size:14px;color:var(--ink);padding:10px 12px;border-radius:4px;white-space:nowrap}
+nav.gnav a.current{color:var(--emerald-deep);border-bottom:2px solid var(--emerald);border-radius:0}
+.btn-reserve{background:var(--crimson);color:#fff;padding:11px 20px;border-radius:3px;font-size:14px;font-weight:700;text-decoration:none;white-space:nowrap}
+@media(max-width:980px){nav.gnav{display:none}}
+.crumb{max-width:1180px;margin:0 auto;padding:10px 24px;font-size:12px;color:#8a847a}
+.hero{position:relative;height:560px;background:repeating-linear-gradient(135deg,#1b4f46,#1b4f46 40px,#1f5c4e 40px,#1f5c4e 80px);color:#fff;display:flex;align-items:flex-end}
+.hero-label{position:absolute;top:18px;right:18px;font-size:12px;background:rgba(0,0,0,.35);padding:5px 12px;border-radius:20px}
+.hero-copy{position:relative;width:100%;padding:90px 24px 44px;background:linear-gradient(180deg,rgba(12,30,28,0) 0%,rgba(12,30,28,.7) 100%)}
+.hero-copy .in{max-width:1180px;margin:0 auto}
+.hero-copy h1{font-size:44px;letter-spacing:.08em;margin:0 0 10px;line-height:1.4}
+.hero-copy p{margin:0;font-size:15px;max-width:640px;opacity:.95}
+section{padding:72px 24px}
+.in{max-width:1180px;margin:0 auto}
+.head{text-align:center;margin-bottom:36px}
+.eb{font-size:12px;letter-spacing:.2em;color:var(--emerald-deep);display:block;margin-bottom:8px}
+.head h2{margin:0 0 12px;font-size:26px;color:var(--ink);letter-spacing:.04em;font-weight:500}
+.head p{margin:0 auto;max-width:640px;font-size:14.5px;line-height:2}
+.intro{background:var(--cream);text-align:center;padding:64px 24px 36px}
+.intro h1{font-size:34px;margin:6px 0 16px;color:var(--ink);letter-spacing:.08em;font-weight:500}
+.intro p{max-width:600px;margin:0 auto;font-size:15px;line-height:2}
+.anchor{background:var(--cream);border-bottom:1px solid var(--line);padding:0 24px 22px}
+.anchor ul{list-style:none;margin:0;padding:0;display:flex;justify-content:center;flex-wrap:wrap;gap:6px 24px}
+.anchor a{text-decoration:none;font-size:14px;color:var(--emerald-deep);padding:6px 0;border-bottom:1px solid transparent}
+.anchor a:hover{border-bottom-color:var(--emerald)}
+.ph{background:repeating-linear-gradient(135deg,#e4ded0,#e4ded0 14px,#d9d2c2 14px,#d9d2c2 28px);color:#7d7668;font-size:13px;display:flex;align-items:center;justify-content:center;text-align:center;padding:10px}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:28px}
+.card{background:#fff;border:1px solid var(--line);border-radius:4px;overflow:hidden}
+.card .ph{aspect-ratio:4/3}
+.card-body{padding:22px 24px 26px}
+.card-body h3{margin:0 0 4px;font-size:19px;color:var(--ink);font-weight:500}
+.card-body .tl{font-size:13px;color:var(--emerald-deep);margin-bottom:12px}
+.card-body p{margin:0;font-size:14px;line-height:1.9}
+.card-body .spot{margin-top:12px;font-size:12.5px;color:#7a7468;line-height:1.8}
+.lnk{display:inline-block;margin-top:14px;font-size:13.5px;color:var(--emerald-deep);text-decoration:none;border-bottom:1px solid var(--emerald);padding-bottom:2px}
+.map-wrap{background:#fff;border:1px solid var(--line);border-radius:4px;padding:16px}
+.map-wrap svg{width:100%;height:auto;display:block}
+.bridge-grid{display:grid;grid-template-columns:1fr 1fr;gap:48px;margin-top:28px}
+.row{display:flex;gap:16px;padding:12px 0;border-bottom:1px solid var(--line);font-size:14px}
+.row .l{width:110px;flex-shrink:0;color:var(--emerald-deep)}
+.course{display:grid;grid-template-columns:5fr 6fr;gap:36px;align-items:center;padding:28px 0;border-bottom:1px solid var(--line)}
+.course:first-of-type{border-top:1px solid var(--line)}
+.course .ph{aspect-ratio:4/3;border-radius:4px}
+.course .tag{font-size:12px}
+.course h3{margin:4px 0 10px;font-size:20px;color:var(--ink);font-weight:500}
+.course p{margin:0;font-size:14.5px;line-height:1.9}
+.season{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+.season .ph{aspect-ratio:3/4;border-radius:4px}
+.season h3{margin:10px 0 2px;font-size:16px;color:var(--ink);font-weight:500}
+.season p{margin:0;font-size:13px;color:#7a7468}
+.info-bar{background:var(--ink);color:#fff;border-radius:4px;padding:12px 20px;display:flex;flex-wrap:wrap;gap:8px 20px;align-items:center;font-size:13px}
+.info-bar .lb{background:var(--emerald);border-radius:3px;padding:3px 10px;font-size:11px;font-weight:700}
+.info-bar .ok{color:#9fd6c5}.info-bar .warn{color:#e3b873}
+.info-bar .more{margin-left:auto;border-bottom:1px solid rgba(255,255,255,.5);font-size:12px}
+.wgrid{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;margin-top:10px}
+.wc{background:#fff;border:1px solid var(--line);border-radius:4px;padding:14px 6px;text-align:center;font-size:13px}
+.wc.today{border-color:var(--emerald);background:#F0F7F4}
+.wc .d{font-size:12px;color:#9a948a}.wc .i{font-size:22px;margin:4px 0}.wc .p{font-size:12px;color:#5a83b8}
+.wc .h{color:var(--crimson);font-weight:700}.wc .lo{color:#5a83b8}
+.booking .ph{height:240px}
+.bk{background:var(--ink);border-radius:4px;padding:22px 26px;margin-top:20px}
+.bk-form{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+.fd{background:#fff;border-radius:3px;padding:9px 16px;font-size:14px;min-width:150px}
+.fd span{display:block;font-size:11px;color:#9a948a}
+.btn-search{background:var(--crimson);color:#fff;border:0;padding:14px 32px;border-radius:3px;font-size:15px;font-weight:700}
+.bk-links{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
+.bk-links a{flex:1;min-width:160px;text-align:center;border:1px solid rgba(255,255,255,.3);color:#fff;text-decoration:none;border-radius:3px;padding:10px;font-size:13px}
+footer.site{background:var(--ink);color:#cdd6d1;padding:48px 24px 24px;font-size:13px}
+footer .fin{max-width:1180px;margin:0 auto;display:flex;justify-content:space-between;flex-wrap:wrap;gap:24px}
+footer .copy{max-width:1180px;margin:28px auto 0;padding-top:16px;border-top:1px solid rgba(255,255,255,.12);font-size:12px;color:#8a948f}
+@media(max-width:900px){
+ .grid3{grid-template-columns:1fr}
+ .bridge-grid,.course{grid-template-columns:1fr;gap:20px}
+ .season{grid-template-columns:repeat(2,1fr)}
+ .wgrid{grid-template-columns:repeat(3,1fr)}
+ .hero{height:420px}.hero-copy h1{font-size:30px}
+}
+</style>
+</head>
+<body>
+
+<div class="note-bar">
+  このページは「周辺・観光ページの構成・レイアウト」を確認するための<strong>構成案</strong>です。写真・文章・数値は仮です。<br>
+  <span class="tbd" style="margin:0">要確認</span> は確認が取れていない内容のメモで、公開ページには出しません。
+</div>
+
+<header class="site">
+  <div class="header-inner">
+    <div class="brand"><div class="name">寸又峡温泉 翠紅苑</div><div class="sub">SUIKOEN</div></div>
+    <nav class="gnav">
+      <a href="#">宿泊・プラン</a>
+      <a href="#">お部屋</a>
+      <a href="#">料理・温泉</a>
+      <a href="#" class="current">周辺・観光</a>
+      <a href="#">翠紅苑について</a>
+    </nav>
+    <a class="btn-reserve" href="#booking">空室／予約</a>
+  </div>
+</header>
+<div class="crumb">TOP &gt; 周辺・観光</div>
+
+<div class="hero">
+  <span class="hero-label">▶ 短い無音ループ動画（動画が使えない場合は夢のつり橋の写真1枚）</span>
+  <div class="hero-copy"><div class="in">
+    <h1 class="mincho">秘境・奥大井を旅する。</h1>
+    <p>寸又峡の夢のつり橋から、山あいを走る井川線、茶畑が広がる大井川沿いまで。心に残る風景と出会う旅へ。</p>
+  </div></div>
+</div>
+
+<div class="intro">
+  <span class="eb">SIGHTSEEING</span>
+  <h1 class="mincho">周辺・観光</h1>
+  <p>渓谷の絶景、山あいを走る鉄道、茶畑が広がる里山。翠紅苑を拠点に、奥大井・大井川の風景をめぐります。</p>
+</div>
+<div class="anchor"><ul>
+  <li><a href="#area">エリア紹介</a></li><li><a href="#bridge">夢のつり橋</a></li><li><a href="#course">モデルコース</a></li>
+  <li><a href="#season">季節の楽しみ</a></li><li><a href="#before">お出かけ前の確認</a></li><li><a href="#info">実用情報</a></li>
+</ul></div>
+
+<section id="area">
+  <div class="in">
+    <div class="head"><span class="eb">AREA GUIDE</span><h2 class="mincho">奥大井・大井川沿線の3つのエリア</h2>
+      <p>渓谷の絶景、山あいを走る鉄道、茶畑が広がる里山。それぞれの地域で異なる風景や魅力に出会えます。</p></div>
+    <div class="grid3">
+      <div class="card"><div class="ph">[ 写真：夢のつり橋 ]</div><div class="card-body">
+        <h3>寸又峡エリア</h3><div class="tl">渓谷美と温泉に癒やされる、山あいの秘境</div>
+        <p>エメラルドグリーンの湖面に架かる夢のつり橋。深い山あいの渓谷を歩き、温泉でゆっくりほどける。翠紅苑のあるエリアです。</p>
+        <div class="spot">見どころ：夢のつり橋・寸又峡温泉・渓谷の遊歩道</div>
+        <a class="lnk" href="#">エリア詳細を見る →</a></div></div>
+      <div class="card"><div class="ph">[ 写真：井川線の列車 ]</div><div class="card-body">
+        <h3>井川線エリア</h3><div class="tl">秘境駅と渓谷の風景を楽しむ、山岳鉄道の旅</div>
+        <p>山あいの渓谷を走る山岳鉄道。湖に浮かぶように立つ奥大井湖上駅など、車窓も駅も旅の目的になるエリアです。</p>
+        <div class="spot">見どころ：井川線・奥大井湖上駅・長島ダム<br>エリア：千頭駅～井川駅</div>
+        <a class="lnk" href="#">エリア詳細を見る →</a></div></div>
+      <div class="card"><div class="ph">[ 写真：茶畑とSL ]</div><div class="card-body">
+        <h3>大井川エリア</h3><div class="tl">茶畑と里山の風景に出会う、大井川沿いの旅</div>
+        <p>大井川に沿って、茶畑と里山の景色が続きます。大井川鐵道の列車に揺られて、のんびり山あいへ。</p>
+        <div class="spot">見どころ：大井川鐵道・茶畑・川沿いの風景<br>エリア：新金谷駅～千頭駅</div>
+        <a class="lnk" href="#">エリア詳細を見る →</a></div></div>
+    </div>
+    <div class="memo"><b>メモ：</b>エリア詳細ページは3ページ（寸又峡／井川線／大井川）。リンクはこの3枚と、夢のつり橋ブロックから寸又峡エリアへの1本です。</div>
+
+    <div class="head" style="margin-top:64px"><h2 class="mincho" style="font-size:22px">奥大井・大井川の観光案内マップ</h2>
+      <p>翠紅苑と3つのエリアの位置関係、主な見どころを確認できます。</p></div>
+    <div class="map-wrap">
+      <svg viewBox="0 0 1000 420" role="img" aria-label="奥大井・大井川の路線略図">
+        <rect x="0" y="0" width="1000" height="420" fill="#F3F6F1"/>
+        <text x="30" y="34" font-size="13" fill="#7d8579">略図（位置関係を示す図で、実際の地図ではありません）</text>
+        <line x1="90" y1="300" x2="470" y2="300" stroke="#2E7D6B" stroke-width="6"/>
+        <line x1="470" y1="300" x2="900" y2="190" stroke="#B8651B" stroke-width="6"/>
+        <line x1="470" y1="300" x2="560" y2="90" stroke="#1a6f93" stroke-width="4" stroke-dasharray="10 8"/>
+        <circle cx="90" cy="300" r="9" fill="#fff" stroke="#2E7D6B" stroke-width="4"/>
+        <circle cx="470" cy="300" r="11" fill="#fff" stroke="#1C2B2B" stroke-width="4"/>
+        <circle cx="680" cy="246" r="8" fill="#fff" stroke="#B8651B" stroke-width="4"/>
+        <circle cx="780" cy="220" r="8" fill="#fff" stroke="#B8651B" stroke-width="4"/>
+        <circle cx="900" cy="190" r="9" fill="#fff" stroke="#B8651B" stroke-width="4"/>
+        <circle cx="560" cy="90" r="9" fill="#7A2E2E"/>
+        <circle cx="540" cy="140" r="7" fill="#1a6f93"/>
+        <text x="90" y="335" font-size="15" fill="#1C2B2B" text-anchor="middle">新金谷駅</text>
+        <text x="470" y="335" font-size="15" fill="#1C2B2B" text-anchor="middle">千頭駅</text>
+        <text x="680" y="276" font-size="14" fill="#1C2B2B" text-anchor="middle">長島ダム</text>
+        <text x="780" y="250" font-size="14" fill="#1C2B2B" text-anchor="middle">奥大井湖上駅</text>
+        <text x="900" y="165" font-size="15" fill="#1C2B2B" text-anchor="middle">井川駅</text>
+        <text x="585" y="94" font-size="15" fill="#7A2E2E">翠紅苑</text>
+        <text x="560" y="150" font-size="14" fill="#1a6f93">夢のつり橋</text>
+        <text x="480" y="210" font-size="12" fill="#1a6f93">路線バス</text>
+        <text x="190" y="275" font-size="14" fill="#2E7D6B">茶畑・大井川の風景</text>
+        <rect x="40" y="370" width="14" height="14" fill="#2E7D6B"/><text x="62" y="382" font-size="13" fill="#1C2B2B">大井川エリア</text>
+        <rect x="170" y="370" width="14" height="14" fill="#B8651B"/><text x="192" y="382" font-size="13" fill="#1C2B2B">井川線エリア</text>
+        <rect x="300" y="370" width="14" height="14" fill="#1a6f93"/><text x="322" y="382" font-size="13" fill="#1C2B2B">寸又峡エリア</text>
+      </svg>
+    </div>
+    <div class="memo"><b>メモ：</b>略図のため、駅の間隔や位置は実際とは異なります。載せる見どころと、駅・スポットの前後関係は、確認のうえ正式版を作ります。飛龍橋は、確認が取れるまで載せていません。<span class="tbd">要確認</span></div>
+  </div>
+</section>
+
+<section id="bridge" style="background:var(--cream)">
+  <div class="in">
+    <div class="head"><span class="eb">DREAM SUSPENSION BRIDGE</span><h2 class="mincho">夢のつり橋</h2>
+      <p>エメラルドグリーンの湖面に架かる、寸又峡のシンボル。</p></div>
+    <div class="ph" style="height:380px;border-radius:4px">[ 写真：夢のつり橋（横長・横幅いっぱい） ]</div>
+    <div class="bridge-grid">
+      <div>
+        <div class="row"><span class="l">宿から</span><span>徒歩での所要時間<span class="tbd">要確認</span></span></div>
+        <div class="row"><span class="l">橋の大きさ</span><span>長さ・高さ<span class="tbd">要確認</span></span></div>
+        <div class="row"><span class="l">渡るとき</span><span>人数制限・混む時間帯・注意点<span class="tbd">要確認</span></span></div>
+        <div class="row"><span class="l">保全協力金</span><span>金額と支払い方法<span class="tbd">要確認</span></span></div>
+      </div>
+      <div style="font-size:14.5px;line-height:2">
+        <p style="margin:0">橋の見どころと、翠紅苑からのルートを紹介する文章が入ります（200字程度）。</p>
+        <a class="lnk" href="#">寸又峡エリアの詳細を見る →</a><br>
+        <a class="lnk" href="#season">季節ごとの表情を見る →</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="course">
+  <div class="in">
+    <div class="head"><span class="eb">MODEL COURSE</span><h2 class="mincho">奥大井・大井川をめぐるモデルコース</h2>
+      <p>見どころを効率よくめぐる、おすすめのモデルコースをご紹介します。天候や旅のスタイルに合わせてお楽しみください。</p></div>
+    <div class="course">
+      <div class="ph">[ 写真：夢のつり橋 ]</div>
+      <div><span class="tag" style="color:#9a6a1f">晴れの日におすすめ</span><h3 class="mincho">大井川と奥大井をめぐる、絶景の旅</h3>
+        <p>大井川沿いの風景から寸又峡、山あいを走る井川線まで。奥大井ならではの景色と出会う旅へ。</p><a class="lnk" href="#">モデルコースを見る →</a></div>
+    </div>
+    <div class="course">
+      <div class="ph">[ 写真：雨の日に楽しめる立ち寄り先 ]</div>
+      <div><span class="tag" style="color:#34638a">雨の日におすすめ</span><h3 class="mincho">雨の日も楽しむ、大井川・奥大井の旅</h3>
+        <p>天候に合わせて立ち寄り先を選びながら、雨の日ならではの旅を楽しむコース。</p><a class="lnk" href="#">モデルコースを見る →</a></div>
+    </div>
+    <div class="memo"><b>メモ：</b>公開時は2コース。コースを追加すると、同じ形のカードが下に並びます。</div>
+  </div>
+</section>
+
+<section id="season" style="background:var(--cream)">
+  <div class="in">
+    <div class="head"><span class="eb">SEASONAL HIGHLIGHTS</span><h2 class="mincho">四季が彩る、奥大井と大井川の旅。</h2>
+      <p>山々が芽吹く春、深い緑に包まれる夏、錦に染まる秋、満天の星が輝く冬。季節ごとに異なる表情を見せるこの地で、心に残る風景に出会う。</p></div>
+    <div class="season">
+      <div><div class="ph">[ 春の写真 ]</div><h3>春の芽吹き</h3><p>新緑と山を彩る花々</p></div>
+      <div><div class="ph">[ 夏の写真 ]</div><h3>緑の深まり</h3><p>渓谷に広がる清涼な風景</p></div>
+      <div><div class="ph">[ 秋の写真 ]</div><h3>山を染める秋</h3><p>錦に彩られる渓谷と山々</p></div>
+      <div><div class="ph">[ 冬の写真 ]</div><h3>星空の季節</h3><p>澄んだ夜空に輝く星々</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="before">
+  <div class="in">
+    <div class="head"><span class="eb">BEFORE YOU GO</span><h2 class="mincho">お出かけ前の確認</h2></div>
+    <div class="info-bar"><span class="lb">交通情報</span><span class="ok">道路：通行可</span><span class="ok">大井川鐵道：通常運行</span><span class="warn">遊歩道：一部時間帯に規制</span><span class="more">詳細 &gt;</span></div>
+    <div class="memo" style="margin-top:8px"><b>メモ：</b>サンプル表示。実際はWordPressの「交通情報」カテゴリの投稿から表示。投稿がないときの表示は未決定。</div>
+    <div style="display:flex;justify-content:space-between;align-items:baseline;margin-top:28px"><div style="font-size:14px;color:var(--ink)">寸又峡温泉の天気予報</div><div style="font-size:12px;color:#9a948a">気象庁のデータ</div></div>
+    <div class="wgrid">
+      <div class="wc today"><div class="d">今日</div><div class="i">☁</div><div class="p">30%</div><div><span class="h">16°</span> / <span class="lo">8°</span></div></div>
+      <div class="wc"><div class="d">明日</div><div class="i">☔</div><div class="p">80%</div><div><span class="h">13°</span> / <span class="lo">9°</span></div></div>
+      <div class="wc"><div class="d">明後日</div><div class="i">☔</div><div class="p">70%</div><div><span class="h">12°</span> / <span class="lo">8°</span></div></div>
+      <div class="wc"><div class="d">3日後</div><div class="i">☁</div><div class="p">40%</div><div><span class="h">15°</span> / <span class="lo">7°</span></div></div>
+      <div class="wc"><div class="d">4日後</div><div class="i">☀</div><div class="p">10%</div><div><span class="h">18°</span> / <span class="lo">6°</span></div></div>
+    </div>
+    <div class="memo" style="margin-top:8px"><b>メモ：</b>トップページのコンパクト版を流用。数値はサンプル。</div>
+  </div>
+</section>
+
+<section id="info" style="background:var(--cream)">
+  <div class="in">
+    <div class="head"><span class="eb">TRAVEL INFORMATION</span><h2 class="mincho">観光の実用情報</h2></div>
+    <div style="max-width:620px;margin:0 auto;border-top:1px solid var(--line)">
+      <div class="row"><span class="l">服装・靴</span><span>遊歩道を歩くときの服装、靴<span class="tbd">要確認</span></span></div>
+      <div class="row"><span class="l">遊歩道の通行時間</span><span>通行できる時間帯<span class="tbd">要確認</span></span></div>
+      <div class="row"><span class="l">駐車場・トイレ</span><span>場所と台数<span class="tbd">要確認</span></span></div>
+      <div class="row"><span class="l">宿でのサポート</span><span>荷物預かり、散策マップの配布など<span class="tbd">翠紅苑に確認</span></span></div>
+    </div>
+  </div>
+</section>
+
+<section id="booking" class="booking" style="padding:0">
+  <div class="ph" style="height:260px">[ 写真：翠紅苑の外観（横長・横幅いっぱい） ]</div>
+  <div class="in" style="padding:40px 24px 64px">
+    <h2 class="mincho" style="font-size:26px;margin:0 0 8px;color:var(--ink);font-weight:500">奥大井の旅を、翠紅苑から。</h2>
+    <p style="margin:0">秘境の風景をめぐる旅のひとときを、翠紅苑でゆったりとお過ごしください。</p>
+    <div class="bk">
+      <div class="bk-form">
+        <div class="fd"><span>宿泊日</span>2026/12/20</div>
+        <div class="fd"><span>人数</span>2名様</div>
+        <button class="btn-search" type="button">空室検索</button>
+      </div>
+      <div class="bk-links"><a href="#">宿泊プラン一覧</a><a href="#">空室カレンダー</a></div>
+    </div>
+    <div class="memo"><b>メモ：</b>空室検索は、これまでの決定どおり当面ダミー。</div>
+  </div>
+</section>
+
+<footer class="site">
+  <div class="fin">
+    <div><div class="mincho" style="color:#fff;font-size:16px;margin-bottom:8px">寸又峡温泉 翠紅苑</div>〒428-0405<br>静岡県榛原郡川根本町千頭279</div>
+    <div>宿泊・プラン／お部屋／料理・温泉／周辺・観光／翠紅苑について</div>
+  </div>
+  <div class="copy">Copyright (C) Okuoi Kanko Hotel SUIKOEN Inc.</div>
+</footer>
+
+</body>
+</html>
